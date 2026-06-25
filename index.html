@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Watch | Keanggunan Abadi</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Variabel CSS */
+        :root {
+            --bg-dark: #0F0F0F;
+            --gold: #D4AF37;
+            --white: #FFFFFF;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        /* Gaya Global */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--white);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--gold);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            font-family: var(--font-body);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid var(--gold);
+        }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        .btn-gold:hover {
+            background-color: transparent;
+            color: var(--gold);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--gold);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        /* 1. Header / Navigasi */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background-color: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-icons i {
+            font-size: 18px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .nav-icons i:hover {
+            color: var(--gold);
+        }
+
+        /* 2. Bagian Hero */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(15, 15, 15, 0.7), rgba(15, 15, 15, 0.9)), url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+            animation: fadeUp 1s ease forwards;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            color: #ddd;
+            animation: fadeUp 1.2s ease forwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeUp 1.4s ease forwards;
+        }
+
+        /* 3. Koleksi Unggulan */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 50px;
+        }
+
+        .section-padding {
+            padding: 100px 5%;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            background: #151515;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 20px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            margin-bottom: 20px;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .rating {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-actions {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-actions button {
+            padding: 10px 15px;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .product-actions button:hover {
+            background: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        /* 4. Lencana Produk */
+        .badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--gold);
+            color: var(--bg-dark);
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            z-index: 10;
+        }
+
+        /* 5. Mengapa Memilih Kami */
+        .features {
+            background: #111;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .feature-item i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .feature-item h4 {
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        /* 6. Spanduk Promo */
+        .promo-banner {
+            background: linear-gradient(rgba(15, 15, 15, 0.8), rgba(15, 15, 15, 0.8)), url('https://images.unsplash.com/photo-1547996160-81dfa63595aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+            text-align: center;
+            padding: 120px 5%;
+        }
+
+        .promo-banner h2 {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 30px;
+        }
+
+        /* 7. Testimoni (Glassmorphism) */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .testi-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            border: 2px solid var(--gold);
+            object-fit: cover;
+        }
+
+        .testi-text {
+            font-style: italic;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+
+        /* 8. Buletin / Newsletter */
+        .newsletter {
+            text-align: center;
+            background: #111;
+        }
+
+        .newsletter h2 {
+            margin-bottom: 10px;
+        }
+
+        .newsletter p {
+            margin-bottom: 30px;
+            color: #aaa;
+        }
+
+        .newsletter-form {
+            display: flex;
+            justify-content: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            padding: 15px 20px;
+            width: 100%;
+            background: #222;
+            border: 1px solid #333;
+            color: var(--white);
+            outline: none;
+            font-family: var(--font-body);
+        }
+
+        .newsletter-form input:focus {
+            border-color: var(--gold);
+        }
+
+        /* 9. Footer */
+        footer {
+            background: #0a0a0a;
+            padding: 80px 5% 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h4 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #aaa;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--gold);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #222;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #222;
+            color: #777;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* Animasi */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            visibility: hidden;
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, visibility;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+            visibility: visible;
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Menu untuk mobile bisa ditambahkan di sini */
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="logo">LUXE WATCH</div>
+        <ul class="nav-links">
+            <li><a href="#">Beranda</a></li>
+            <li><a href="#">Koleksi</a></li>
+            <li><a href="#">Produk Baru</a></li>
+            <li><a href="#">Terlaris</a></li>
+            <li><a href="#">Tentang Kami</a></li>
+            <li><a href="#">Kontak</a></li>
+        </ul>
+        <div class="nav-icons">
+            <i class="fas fa-search" title="Cari Produk"></i>
+            <i class="fas fa-shopping-cart" title="Keranjang Belanja"></i>
+            <a href="#" class="btn btn-outline" style="padding: 8px 15px; font-size: 12px;">Masuk</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Keanggunan Abadi di Pergelangan Tangan Anda</h1>
+            <p>Temukan jam tangan mewah yang dirancang khusus bagi mereka yang menghargai presisi, gaya, dan prestise.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-gold">Beli Sekarang</a>
+                <a href="#" class="btn btn-outline">Jelajahi Koleksi</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="section-padding fade-in-section">
+        <h2 class="section-title">Koleksi Unggulan</h2>
+        <div class="grid-container">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Royal Chronograph" class="product-img">
+                <h3 class="product-title">Royal Chronograph</h3>
+                <div class="rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="product-price">Rp 65.000.000</p>
+                <div class="product-actions">
+                    <button><i class="fas fa-shopping-cart"></i> Masukkan Keranjang</button>
+                    <button><i class="fas fa-eye"></i> Lihat Cepat</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="badge">Terlaris</div>
+                <img src="https://i.ibb.co.com/1YpmkHKr/Chat-GPT-Image-Jun-25-2026-07-45-15-AM.png" alt="Chat-GPT-Image-Jun-25-2026-07-45-15-AM" border="0"></a>
+                <h3 class="product-title">Prestige Gold Edition</h3>
+                <div class="rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="product-price">Rp 180.000.000</p>
+                <div class="product-actions">
+                    <button><i class="fas fa-shopping-cart"></i> Masukkan Keranjang</button>
+                    <button><i class="fas fa-eye"></i> Lihat Cepat</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Ocean Master" class="product-img">
+                <h3 class="product-title">Ocean Master</h3>
+                <div class="rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="product-price">Rp 95.000.000</p>
+                <div class="product-actions">
+                    <button><i class="fas fa-shopping-cart"></i> Masukkan Keranjang</button>
+                    <button><i class="fas fa-eye"></i> Lihat Cepat</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="badge" style="background: #fff;">Baru</div>
+                <img src="https://i.ibb.co.com/C3qB3J7G/Chat-GPT-Image-Jun-25-2026-07-49-05-AM.png" alt="Chat-GPT-Image-Jun-25-2026-07-49-05-AM" border="0"></a>
+                <h3 class="product-title">Midnight Black</h3>
+                <div class="rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                </div>
+                <p class="product-price">Rp 55.000.000</p>
+                <div class="product-actions">
+                    <button><i class="fas fa-shopping-cart"></i> Masukkan Keranjang</button>
+                    <button><i class="fas fa-eye"></i> Lihat Cepat</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://i.ibb.co.com/DPSf08CP/Chat-GPT-Image-Jun-25-2026-07-52-25-AM.png" alt="Chat-GPT-Image-Jun-25-2026-07-52-25-AM" border="0"></a>
+                <h3 class="product-title">Classic Heritage</h3>
+                <div class="rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="product-price">Rp 42.000.000</p>
+                <div class="product-actions">
+                    <button><i class="fas fa-shopping-cart"></i> Masukkan Keranjang</button>
+                    <button><i class="fas fa-eye"></i> Lihat Cepat</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="badge" style="background: #e74c3c; color: white;">Edisi Terbatas</div>
+                <img src="https://i.ibb.co.com/mFMpPPtW/Chat-GPT-Image-Jun-25-2026-07-54-50-AM.png" alt="Chat-GPT-Image-Jun-25-2026-07-54-50-AM" border="0"></a>
+                <h3 class="product-title">Diamond Elite</h3>
+                <div class="rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="product-price">Rp 375.000.000</p>
+                <div class="product-actions">
+                    <button><i class="fas fa-shopping-cart"></i> Masukkan Keranjang</button>
+                    <button><i class="fas fa-eye"></i> Lihat Cepat</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features section-padding fade-in-section">
+        <h2 class="section-title">Pengalaman Luxe</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <i class="fas fa-truck"></i>
+                <h4>Gratis Ongkos Kirim</h4>
+                <p style="color: #aaa; font-size: 0.9rem;">Pengiriman gratis ke seluruh dunia.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-lock"></i>
+                <h4>Pembayaran Aman</h4>
+                <p style="color: #aaa; font-size: 0.9rem;">100% transaksi aman terenkripsi.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-gem"></i>
+                <h4>Kualitas Premium</h4>
+                <p style="color: #aaa; font-size: 0.9rem;">Produk autentik bersertifikat.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-shield-alt"></i>
+                <h4>Garansi 2 Tahun</h4>
+                <p style="color: #aaa; font-size: 0.9rem;">Garansi global yang komprehensif.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-box"></i>
+                <h4>Pengiriman Cepat</h4>
+                <p style="color: #aaa; font-size: 0.9rem;">Berbagai pilihan pengiriman ekspres.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-comments"></i>
+                <h4>Dukungan 24/7</h4>
+                <p style="color: #aaa; font-size: 0.9rem;">Layanan pelanggan eksklusif kami.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="promo-banner fade-in-section">
+        <h2>Koleksi Mewah Eksklusif<br>Diskon Hingga 30%</h2>
+        <a href="#" class="btn btn-gold">Belanja Koleksi</a>
+    </section>
+
+    <section class="section-padding fade-in-section">
+        <h2 class="section-title">Apa Kata Klien Kami</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Klien 1" class="testi-img">
+                <h4 style="color: var(--gold); margin-bottom: 5px;">Alexander Pierce</h4>
+                <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="testi-text">"Prestige Gold Edition melampaui semua ekspektasi saya. Keahlian pembuatannya benar-benar tak tertandingi. Sebuah mahakarya di pergelangan tangan saya."</p>
+            </div>
+            <div class="testimonial-card">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Klien 2" class="testi-img">
+                <h4 style="color: var(--gold); margin-bottom: 5px;">Elena Rostova</h4>
+                <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="testi-text">"Layanan yang sempurna dari awal hingga akhir. Detail pengemasannya terasa sangat istimewa. Saya pasti akan membeli jam tangan berikutnya di sini."</p>
+            </div>
+            <div class="testimonial-card">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Klien 3" class="testi-img">
+                <h4 style="color: var(--gold); margin-bottom: 5px;">James Sterling</h4>
+                <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                <p class="testi-text">"Ocean Master sangat tangguh namun sangat elegan. Pengiriman cepat, aman, dan layanan pelanggan yang luar biasa. Sangat direkomendasikan."</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter section-padding fade-in-section">
+        <h2 style="font-family: var(--font-heading); color: var(--gold); font-size: 2.5rem;">Dapatkan Kabar Terbaru</h2>
+        <p>Dapatkan penawaran eksklusif dan koleksi terbaru langsung di kotak masuk email Anda.</p>
+        <form class="newsletter-form">
+            <input type="email" placeholder="Masukkan alamat email Anda" required>
+            <button type="submit" class="btn btn-gold" style="border-radius: 0;">Berlangganan</button>
+        </form>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3 class="logo" style="margin-bottom: 15px;">LUXE WATCH</h3>
+                <p style="color: #aaa; font-size: 0.9rem;">Penyedia jam tangan berkualitas tinggi. Kami memadukan rekayasa presisi dengan estetika abadi untuk menghadirkan pengalaman kemewahan tertinggi bagi Anda.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tautan Cepat</h4>
+                <ul>
+                    <li><a href="#">Tentang Kami</a></li>
+                    <li><a href="#">Koleksi Kami</a></li>
+                    <li><a href="#">Produk Baru</a></li>
+                    <li><a href="#">Lokasi Toko</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Layanan Pelanggan</h4>
+                <ul>
+                    <li><a href="#">Hubungi Kami</a></li>
+                    <li><a href="#">Pengiriman & Pengembalian</a></li>
+                    <li><a href="#">Informasi Garansi</a></li>
+                    <li><a href="#">Lacak Pesanan</a></li>
+                    <li><a href="#">Tanya Jawab (FAQ)</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Ikuti Kami</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Hak Cipta &copy; 2026 Luxe Watch. Seluruh Hak Cipta Dilindungi.</p>
+            <div style="display: flex; gap: 20px;">
+                <a href="#" style="color: #777;">Kebijakan Privasi</a>
+                <a href="#" style="color: #777;">Syarat & Ketentuan</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Efek Navbar Tetap (Sticky)
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Animasi muncul (fade-in) saat di-scroll menggunakan Intersection Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-section').forEach((section) => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
